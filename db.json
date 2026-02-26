@@ -1,0 +1,84 @@
+{
+  "recipes": [
+    {
+      "id": "1",
+      "name": "Spaghetti Carbonara",
+      "description": "Classic Italian pasta dish",
+      "ingredients": ["spaghetti", "eggs", "pecorino cheese", "guanciale", "black pepper"],
+      "instructions": ["Boil pasta", "Cook guanciale", "Mix eggs with cheese", "Combine all ingredients"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "2",
+      "name": "Chicken Tikka Masala",
+      "description": "Creamy spiced curry with grilled chicken",
+      "ingredients": ["chicken", "yogurt", "garam masala", "tomato puree", "cream", "ginger", "garlic"],
+      "instructions": ["Marinate chicken", "Grill chicken", "Simmer sauce", "Combine and finish with cream"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "3",
+      "name": "Avocado Toast",
+      "description": "Quick breakfast with creamy avocado",
+      "ingredients": ["bread", "avocado", "lemon", "salt", "pepper", "chili flakes"],
+      "instructions": ["Toast bread", "Mash avocado", "Season", "Assemble"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "4",
+      "name": "Beef Tacos",
+      "description": "Weeknight tacos with seasoned beef",
+      "ingredients": ["ground beef", "taco shells", "lettuce", "tomato", "cheddar", "taco seasoning"],
+      "instructions": ["Cook beef", "Add seasoning", "Warm shells", "Assemble tacos"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "5",
+      "name": "Greek Salad",
+      "description": "Fresh salad with feta and olives",
+      "ingredients": ["cucumber", "tomato", "red onion", "feta", "olives", "olive oil", "oregano"],
+      "instructions": ["Chop vegetables", "Add feta and olives", "Dress and toss"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "6",
+      "name": "Pancakes",
+      "description": "Fluffy pancakes for brunch",
+      "ingredients": ["flour", "milk", "eggs", "baking powder", "sugar", "butter", "salt"],
+      "instructions": ["Mix dry", "Mix wet", "Combine", "Cook on skillet"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "7",
+      "name": "Sushi Rice Bowl",
+      "description": "Deconstructed sushi bowl",
+      "ingredients": ["rice", "rice vinegar", "cucumber", "carrot", "salmon", "soy sauce", "sesame"],
+      "instructions": ["Cook rice", "Season rice", "Prep toppings", "Assemble bowl"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "8",
+      "name": "Tomato Basil Soup",
+      "description": "Comforting soup with fresh basil",
+      "ingredients": ["tomatoes", "onion", "garlic", "vegetable stock", "basil", "olive oil"],
+      "instructions": ["Sauté aromatics", "Add tomatoes and stock", "Simmer", "Blend and add basil"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "9",
+      "name": "Banana Smoothie",
+      "description": "Creamy smoothie for a quick snack",
+      "ingredients": ["banana", "milk", "yogurt", "honey", "ice"],
+      "instructions": ["Add all ingredients", "Blend until smooth", "Serve"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    },
+    {
+      "id": "10",
+      "name": "Garlic Butter Shrimp",
+      "description": "Fast shrimp sautéed in garlic butter",
+      "ingredients": ["shrimp", "butter", "garlic", "lemon", "parsley", "salt", "pepper"],
+      "instructions": ["Melt butter", "Sauté garlic", "Cook shrimp", "Finish with lemon and parsley"],
+      "imageUrl": "https://placehold.co/600x400.png"
+    }
+  ]
+}

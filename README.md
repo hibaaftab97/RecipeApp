@@ -1,97 +1,256 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+📱 Cross-Platform Recipe App
 
-# Getting Started
+A cross-platform React Native application built with TypeScript (strict mode) demonstrating clean architecture, scalable state management, optimized performance, and platform-aware UI for both iOS and Android.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+✨ Features
+Recipe List Screen
 
-## Step 1: Start Metro
+Optimized FlatList
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+Displays recipe name, thumbnail, and description
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+Debounced search (300ms) by name or ingredients
 
-```sh
-# Using npm
-npm start
+Loading and error states
 
-# OR using Yarn
-yarn start
-```
+Navigation to recipe detail screen
 
-## Step 2: Build and run your app
+Recipe Detail Screen
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+Displays:
 
-### Android
+Recipe name
 
-```sh
-# Using npm
-npm run android
+Ingredients list
 
-# OR using Yarn
-yarn android
-```
+Numbered instructions
 
-### iOS
+Favorite toggle button with visual feedback
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+Favorites persist using AsyncStorage
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Favorites Screen
 
-```sh
-bundle install
-```
+Displays all favorited recipes
 
-Then, and every time you update your native dependencies, run:
+Navigate to recipe detail from favorites
 
-```sh
-bundle exec pod install
-```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+🛠 Tech Stack
 
-```sh
-# Using npm
-npm run ios
+React Native
 
-# OR using Yarn
-yarn ios
-```
+TypeScript (Strict Mode Enabled)
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+React Navigation
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Redux (State Management)
 
-## Step 3: Modify your app
+AsyncStorage (Persistence)
 
-Now that you have successfully run the app, let's make changes!
+json-server (Mock Backend)
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+react-native-safe-area-context
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+🏗 Architecture
+Folder Structure
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+src/
 
-## Congratulations! :tada:
+api/ → Service layer (API abstraction)
 
-You've successfully run and modified your React Native App. :partying_face:
+components/ → Reusable UI components
 
-### Now what?
+hooks/ → Custom reusable hooks
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+models/ → TypeScript interfaces & types
 
-# Troubleshooting
+navigation/ → Typed navigation setup
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+screens/ → Feature-based screen organization
 
-# Learn More
+store/ → redux store
 
-To learn more about React Native, take a look at the following resources:
+theme/ → Design constants
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Architecture Approach
+
+This project follows a hybrid feature + layered architecture:
+
+API logic isolated in /api
+
+Business logic abstracted into custom hooks
+
+Global state managed via Zustand store
+
+Presentation layer separated into screens and reusable components
+
+This structure ensures scalability and maintainability as the app grows.
+
+🧠 State Management Decision
+
+Redux was chosen because:
+
+Clean and scalable architecture
+
+Built-in persistence middleware
+
+Avoids unnecessary re-renders
+
+Simpler developer experience
+
+Favorites are persisted using Zustand's persist middleware with AsyncStorage.
+
+⚙️ Setup Instructions
+1. Clone Repository
+
+git clone <repository-url>
+cd recipe-app
+
+2. Install Dependencies
+
+npm install
+
+or
+
+yarn install
+
+3. Start Backend (json-server)
+
+Install json-server if needed:
+
+npm install -g json-server
+
+Run the server:
+
+npx json-server --watch db.json --port 3001
+
+Server runs at:
+
+http://localhost:3001
+
+Android Emulator Note
+
+For Android emulator, use:
+
+http://10.0.2.2:3001
+
+instead of localhost in the API base URL.
+
+4. Run iOS
+
+npx react-native run-ios
+
+or (Expo)
+
+npx expo start
+
+5. Run Android
+
+npx react-native run-android
+
+🔍 Technical Highlights
+TypeScript Strict Mode
+
+strict: true
+
+noImplicitAny: true
+
+strictNullChecks: true
+
+Fully typed:
+
+Navigation params
+
+API responses
+
+Component props
+
+Store state
+
+Custom hooks
+
+No any types used.
+
+Custom Hooks
+
+useRecipes → Data fetching with loading/error handling
+
+useRecipeSearch → Debounced search logic
+
+useFavorites → Favorites abstraction
+
+useDebouncedValue → Reusable debounce utility
+
+🚀 Performance Optimizations
+
+React.memo for list items
+
+Optimized FlatList:
+
+keyExtractor
+
+initialNumToRender
+
+windowSize
+
+removeClippedSubviews
+
+getItemLayout
+
+useMemo and useCallback to prevent unnecessary re-renders
+
+Debounced search (300ms)
+
+🗃 Data Source
+
+Uses json-server with db.json containing at least 10 recipes structured as:
+
+id
+
+name
+
+description
+
+ingredients (string array)
+
+instructions (string array)
+
+imageUrl
+
+📌 Known Limitations / Trade-offs
+
+Recipe detail screen reuses list data instead of separate fetch endpoint
+
+No pagination implemented (not required for current dataset size)
+
+No image caching
+
+No offline-first support
+
+No CI/CD pipeline
+
+📸 Screenshots
+
+Add screenshots of:
+
+iOS Simulator
+
+
+Android Emulator
+
+
+
+🧹 Code Quality
+
+No commented-out code
+
+No unused imports
+
+Strict TypeScript
+
+ESLint and Prettier recommended
+
+Clean commit history
+
+Meaningful naming conventions

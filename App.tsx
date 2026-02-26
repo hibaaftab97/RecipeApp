@@ -11,14 +11,18 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import  RootNavigator  from './src/navigation/RootNavigator';
+import { FavoritesProvider } from './src/state/context/favoriteContext';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
     <SafeAreaProvider>
+      <FavoritesProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <RootNavigator />
+      </FavoritesProvider>
     </SafeAreaProvider>
   );
 }
